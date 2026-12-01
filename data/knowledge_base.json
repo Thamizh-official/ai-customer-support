@@ -1,0 +1,253 @@
+[
+  {
+    "id": 1,
+    "title": "Return and Refund Policy",
+    "category": "Policies",
+    "updated_at": "10 Oct 2026",
+    "status": "Active",
+    "topic": "Returns & Refund Policy",
+    "question": "What is the return policy for clothing items?",
+    "answer": "Our return policy for clothing items:\n• Returns are accepted within 30 days of delivery\n• Items must be unused, unwashed and with original tags\n• Refund will be processed within 5-7 business days\n• You can initiate a return from your account under 'My Orders'\n\nWould you like me to guide you with the return process?",
+    "has_guide_prompt": true
+  },
+  {
+    "id": 2,
+    "title": "Shipping Information",
+    "category": "Shipping",
+    "updated_at": "09 Oct 2026",
+    "status": "Active",
+    "topic": "Shipping & Delivery Time",
+    "question": "What is the standard delivery time and shipping cost?",
+    "answer": "Standard shipping takes 3 to 5 business days across India. Express shipping takes 1 to 2 days for select cities. Orders above ₹499 qualify for free shipping. Orders below ₹499 have a flat ₹50 shipping charge."
+  },
+  {
+    "id": 3,
+    "title": "Product Care Guide",
+    "category": "Product Info",
+    "updated_at": "08 Oct 2026",
+    "status": "Active",
+    "topic": "Product Care & Maintenance",
+    "question": "How should I wash and care for clothing items?",
+    "answer": "Always check the garment care label before washing. For cotton and delicate apparel, use mild detergent in cold water and tumble dry on low or line dry in the shade to preserve fabric texture and color longevity."
+  },
+  {
+    "id": 4,
+    "title": "Size and Fit Guide",
+    "category": "Product Info",
+    "updated_at": "07 Oct 2026",
+    "status": "Active",
+    "topic": "Size and Measurements",
+    "question": "How do I choose the correct size?",
+    "answer": "Refer to our interactive Size Chart on each product page. Measure your chest, waist, and hips in inches. If you fall between sizes, we recommend sizing up for regular fit or down for slim fit."
+  },
+  {
+    "id": 5,
+    "title": "Payment Methods",
+    "category": "Payments",
+    "updated_at": "06 Oct 2026",
+    "status": "Active",
+    "topic": "Payment Methods & Security",
+    "question": "What payment methods do you accept?",
+    "answer": "We accept UPI (Google Pay, PhonePe, Paytm), Credit & Debit cards (Visa, MasterCard, RuPay), Net Banking, EMI options, and Cash on Delivery (COD) for eligible pin codes."
+  },
+  {
+    "id": 6,
+    "title": "Order Tracking & Status",
+    "category": "Orders",
+    "updated_at": "05 Oct 2026",
+    "status": "Active",
+    "topic": "Order Tracking",
+    "question": "How can I track my order?",
+    "answer": "You can track your order by clicking on 'Track Order' in the menu or entering your Order ID (sent via SMS/Email) to see live dispatch, shipping, and delivery updates."
+  },
+  {
+    "id": 7,
+    "title": "Order Cancellation Policy",
+    "category": "Policies",
+    "updated_at": "04 Oct 2026",
+    "status": "Active",
+    "topic": "Cancellation",
+    "question": "Can I cancel or modify my order after placing it?",
+    "answer": "You can cancel or change your order within 2 hours of placing it from the 'My Orders' section. Once dispatched, it cannot be canceled directly, but you can reject delivery or initiate a return upon receipt."
+  },
+  {
+    "id": 8,
+    "title": "Damaged or Wrong Products",
+    "category": "Policies",
+    "updated_at": "03 Oct 2026",
+    "status": "Active",
+    "topic": "Damaged Products",
+    "question": "What should I do if I received a damaged or incorrect product?",
+    "answer": "Please notify our support team within 48 hours of delivery with photos of the damaged item. We will arrange a free reverse pickup and immediately dispatch a replacement or issue a full refund."
+  },
+  {
+    "id": 9,
+    "title": "Customer Support Contact",
+    "category": "Policies",
+    "updated_at": "02 Oct 2026",
+    "status": "Active",
+    "topic": "Support Contact",
+    "question": "How can I contact a human customer support agent?",
+    "answer": "You can reach our human support team via email at support@storeai.com, call our toll-free number 1800-123-4567 (Mon-Sat, 9 AM - 8 PM IST), or request an agent callback right here in the chat."
+  },
+  {
+    "id": 10,
+    "title": "Offers & Discount Coupons",
+    "category": "Payments",
+    "updated_at": "01 Oct 2026",
+    "status": "Active",
+    "topic": "Discounts",
+    "question": "How do I apply discount coupons or promo codes?",
+    "answer": "During checkout in your shopping cart, enter your coupon code in the 'Have a coupon code?' field and click Apply. Only one promo code can be applied per order."
+  },
+  {
+    "id": 11,
+    "title": "Exchange Policy Details",
+    "category": "Policies",
+    "updated_at": "30 Sep 2026",
+    "status": "Active",
+    "topic": "Exchanges",
+    "question": "Can I exchange an item for a different size or color?",
+    "answer": "Yes, exchanges are free for size or color within 30 days of delivery. Go to 'My Orders', select the item, and click 'Exchange Size/Color'."
+  },
+  {
+    "id": 12,
+    "title": "International Shipping Rates",
+    "category": "Shipping",
+    "updated_at": "28 Sep 2026",
+    "status": "Active",
+    "topic": "International Delivery",
+    "question": "Do you offer international shipping?",
+    "answer": "Yes, we ship to over 45 countries worldwide. International delivery usually takes 7-12 business days depending on customs clearance."
+  },
+  {
+    "id": 13,
+    "title": "Gift Cards & Vouchers",
+    "category": "Payments",
+    "updated_at": "26 Sep 2026",
+    "status": "Active",
+    "topic": "Gift Cards",
+    "question": "How can I purchase and redeem e-gift cards?",
+    "answer": "E-gift cards are delivered instantly via email. Enter the 16-digit card code during checkout under 'Redeem Gift Card'."
+  },
+  {
+    "id": 14,
+    "title": "Fabric & Material Transparency",
+    "category": "Product Info",
+    "updated_at": "25 Sep 2026",
+    "status": "Active",
+    "topic": "Material Specs",
+    "question": "Where can I view fabric compositions?",
+    "answer": "Each product page includes a 'Material & Care' tab detailing yarn composition (e.g., 100% Organic Combed Cotton, Linen Blend)."
+  },
+  {
+    "id": 15,
+    "title": "Loyalty Rewards Club",
+    "category": "Policies",
+    "updated_at": "24 Sep 2026",
+    "status": "Active",
+    "topic": "Rewards",
+    "question": "How do loyalty reward points work?",
+    "answer": "Earn 5 points for every ₹100 spent. Points can be redeemed for instant discounts on future orders at 1 point = ₹1."
+  },
+  {
+    "id": 16,
+    "title": "COD Verification and Limits",
+    "category": "Payments",
+    "updated_at": "22 Sep 2026",
+    "status": "Active",
+    "topic": "Cash On Delivery",
+    "question": "What is the maximum limit for Cash on Delivery?",
+    "answer": "Cash on Delivery is available up to ₹5,000 per order. For higher value orders, online prepaid payment is required."
+  },
+  {
+    "id": 17,
+    "title": "Delivery Delay Protocol",
+    "category": "Shipping",
+    "updated_at": "20 Sep 2026",
+    "status": "Active",
+    "topic": "Delivery Delays",
+    "question": "What happens if my delivery is delayed?",
+    "answer": "If your package experiences transit delays beyond the estimated delivery date, we will automatically notify you and credit ₹100 store credit."
+  },
+  {
+    "id": 18,
+    "title": "Account Password Reset",
+    "category": "Policies",
+    "updated_at": "18 Sep 2026",
+    "status": "Active",
+    "topic": "Account Security",
+    "question": "How do I reset my account password?",
+    "answer": "Click 'Forgot Password' on the login screen, enter your registered email address, and follow the link sent to your inbox."
+  },
+  {
+    "id": 19,
+    "title": "Pre-Order Guidelines",
+    "category": "Orders",
+    "updated_at": "16 Sep 2026",
+    "status": "Active",
+    "topic": "Pre-Orders",
+    "question": "How do pre-orders work for upcoming collections?",
+    "answer": "Pre-orders secure your item before general release. Payment is captured upon order, and estimated ship dates are shown on the product card."
+  },
+  {
+    "id": 20,
+    "title": "Bulk & Corporate Inquiries",
+    "category": "Orders",
+    "updated_at": "14 Sep 2026",
+    "status": "Active",
+    "topic": "Bulk Orders",
+    "question": "Do you provide corporate or bulk purchase discounts?",
+    "answer": "Yes, orders exceeding 20 units qualify for tier-based bulk discounts. Contact corporate@storeai.com for custom quotation."
+  },
+  {
+    "id": 21,
+    "title": "Sustainability & Eco Packaging",
+    "category": "Product Info",
+    "updated_at": "12 Sep 2026",
+    "status": "Active",
+    "topic": "Eco Practices",
+    "question": "Is your packaging recyclable and eco-friendly?",
+    "answer": "100% of our packaging is made from recycled, biodegradable cardboard and plant-based polybags."
+  },
+  {
+    "id": 22,
+    "title": "Invoice and Tax Documents",
+    "category": "Orders",
+    "updated_at": "10 Sep 2026",
+    "status": "Active",
+    "topic": "GST Invoice",
+    "question": "How can I download a tax GST invoice for my purchase?",
+    "answer": "Go to 'My Orders' > Select your order > Click 'Download GST Tax Invoice' (PDF)."
+  },
+  {
+    "id": 23,
+    "title": "Store Pickup (Click & Collect)",
+    "category": "Shipping",
+    "updated_at": "08 Sep 2026",
+    "status": "Active",
+    "topic": "Store Pickup",
+    "question": "Can I pick up my order from a local retail store?",
+    "answer": "Click & Collect is available at select metro store branches. You will receive an SMS when your package is ready for pickup."
+  },
+  {
+    "id": 24,
+    "title": "Privacy & Customer Data Security",
+    "category": "Policies",
+    "updated_at": "05 Sep 2026",
+    "status": "Active",
+    "topic": "Data Privacy",
+    "question": "How is customer personal and payment data protected?",
+    "answer": "All payments use 256-bit SSL encryption compliant with PCI-DSS Level 1. We never store raw credit card numbers or CVV."
+  },
+  {
+    "id": 25,
+    "title": "Footwear Size & Width Guide",
+    "category": "Product Info",
+    "updated_at": "02 Sep 2026",
+    "status": "Active",
+    "topic": "Shoe Sizing",
+    "question": "How do your shoe sizes run?",
+    "answer": "Footwear runs true to UK/India standard shoe sizing. If you have wide feet, we recommend ordering a half size up for optimal comfort."
+  }
+]

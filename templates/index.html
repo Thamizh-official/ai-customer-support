@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Customer Support Agent | 4-in-1 Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-view="{{ initial_view }}">
+
+  <!-- Top Floating View Switcher Bar for Quick Review & Demo -->
+  <div class="demo-switcher-bar">
+    <div class="switcher-brand">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>AI Support Screens:</span>
+    </div>
+    <div class="switcher-buttons">
+      <button class="switcher-btn active" data-target="login" onclick="switchView('login')">
+        <i class="fa-solid fa-right-to-bracket"></i> 1. Login
+      </button>
+      <button class="switcher-btn" data-target="chat" onclick="switchView('chat')">
+        <i class="fa-solid fa-comments"></i> 2. Customer Chat
+      </button>
+      <button class="switcher-btn" data-target="admin-dashboard" onclick="switchView('admin-dashboard')">
+        <i class="fa-solid fa-chart-pie"></i> 3. Admin Dashboard
+      </button>
+      <button class="switcher-btn" data-target="admin-kb" onclick="switchView('admin-kb')">
+        <i class="fa-solid fa-book"></i> 4. Knowledge Base
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN 1: LOGIN / AUTH SCREEN                                -->
+  <!-- ============================================================ -->
+  <div id="view-login" class="screen-view">
+    <div class="login-wrapper">
+      <!-- Left Hero Banner -->
+      <div class="login-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="brand-badge-box">
+            <div class="brand-icon-box">
+              <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+            <h1 class="hero-title">AI Customer<br>Support Agent</h1>
+          </div>
+          <p class="hero-subtitle">Get instant answers about products, orders, returns and more.</p>
+
+          <div class="hero-features">
+            <div class="feature-item">
+              <div class="feature-icon blue-bolt">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div class="feature-text">
+                <h3>Fast Support</h3>
+                <p>Instant AI-powered responses</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon blue-gear">
+                <i class="fa-solid fa-gear"></i>
+              </div>
+              <div class="feature-text">
+                <h3>Accurate Information</h3>
+                <p>Based on store knowledge base</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon blue-shield">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div class="feature-text">
+                <h3>24/7 Availability</h3>
+                <p>Always here to help</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login Card -->
+      <div class="login-form-container">
+        <div class="login-card">
+          <h2 class="form-title">Welcome Back</h2>
+          <p class="form-subtitle">Login to continue</p>
+
+          <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <div class="input-with-icon">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input type="email" id="loginEmail" placeholder="Enter your email" value="gowtham@store.com" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <div class="input-with-icon">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="loginPassword" placeholder="Enter your password" value="••••••••" required>
+                <button type="button" class="eye-btn" onclick="togglePasswordVisibility()">
+                  <i id="passwordEye" class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary-blue login-btn">Login</button>
+          </form>
+
+          <div class="login-footer">
+            <span>Don't have an account? <a href="#" onclick="openSignUpModal(); return false;">Sign Up</a></span>
+          </div>
+
+          <!-- Quick Test shortcuts -->
+          <div class="quick-demo-logins">
+            <span class="quick-label">Quick Preview Access:</span>
+            <div class="quick-btn-group">
+              <button class="quick-login-pill" onclick="quickLogin('gowtham@store.com', 'chat')">
+                <i class="fa-solid fa-user"></i> Customer (Gowtham)
+              </button>
+              <button class="quick-login-pill admin-pill" onclick="quickLogin('admin@store.com', 'admin-dashboard')">
+                <i class="fa-solid fa-user-shield"></i> Admin Panel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN 2: CUSTOMER SUPPORT CHAT INTERFACE                    -->
+  <!-- ============================================================ -->
+  <div id="view-chat" class="screen-view">
+    <div class="customer-portal">
+      <!-- Top Header -->
+      <header class="portal-header">
+        <div class="header-brand">
+          <div class="header-icon-box">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </div>
+          <span class="header-brand-title">AI Customer Support Agent</span>
+        </div>
+
+        <div class="header-right-tools">
+          <!-- Active AI Model Indicator -->
+          <div class="ai-model-tag" onclick="openModelSettingsModal()">
+            <span class="model-status-dot"></span>
+            <span id="activeModelLabel">Model: FAISS Vector RAG</span>
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+
+          <div class="header-user-menu" onclick="toggleUserDropdown('chatUserDropdown')">
+            <div class="user-avatar-circle">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <span class="user-name">Gowtham</span>
+            <i class="fa-solid fa-chevron-down user-chevron"></i>
+
+            <div id="chatUserDropdown" class="user-dropdown-menu">
+              <div class="dropdown-header">
+                <strong>Gowtham</strong>
+                <span>gowtham@store.com</span>
+              </div>
+              <a href="#" onclick="openOrderTrackModal(); return false;">
+                <i class="fa-solid fa-box"></i> My Orders
+              </a>
+              <a href="#" onclick="switchView('admin-dashboard'); return false;">
+                <i class="fa-solid fa-chart-line"></i> Switch to Admin
+              </a>
+              <a href="#" onclick="switchView('login'); return false;">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Portal Body (Sidebar + Chat Area) -->
+      <div class="portal-body">
+        <!-- Chat Left Sidebar -->
+        <aside class="chat-sidebar">
+          <button class="btn-new-chat" onclick="resetChatConversation()">
+            <i class="fa-solid fa-plus"></i> New Chat
+          </button>
+
+          <nav class="chat-nav-menu">
+            <a href="#" class="chat-nav-item active" id="chatNavItemHistory" onclick="openChatHistoryModal(); return false;">
+              <i class="fa-regular fa-comment-dots"></i>
+              <span>Chat History</span>
+            </a>
+            <a href="#" class="chat-nav-item" id="chatNavItemFaq" onclick="openFaqModal(); return false;">
+              <i class="fa-regular fa-circle-question"></i>
+              <span>Frequently Asked Questions</span>
+            </a>
+            <a href="#" class="chat-nav-item" id="chatNavItemTrack" onclick="openOrderTrackModal(); return false;">
+              <i class="fa-solid fa-box-archive"></i>
+              <span>Track Order</span>
+            </a>
+            <a href="#" class="chat-nav-item" id="chatNavItemReturn" onclick="openReturnsModal(); return false;">
+              <i class="fa-solid fa-arrow-rotate-left"></i>
+              <span>Returns &amp; Refunds</span>
+            </a>
+            <a href="#" class="chat-nav-item" id="chatNavItemContact" onclick="openContactModal(); return false;">
+              <i class="fa-solid fa-phone"></i>
+              <span>Contact Support</span>
+            </a>
+          </nav>
+
+          <!-- Need Help bottom card -->
+          <div class="need-help-card">
+            <div class="help-headset-circle">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <h4>Need Help?</h4>
+            <p>Our AI assistant is here 24/7 to help you with any questions.</p>
+          </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+          <div class="chat-messages-container" id="chatMessages">
+
+            <!-- 1. Bot Welcome Message -->
+            <div class="chat-bubble-row bot-row">
+              <div class="avatar-box bot-avatar">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div class="bubble-content-col">
+                <div class="chat-bubble bot-bubble">
+                  <p class="greeting-lead">Hello! 👋</p>
+                  <p>I'm your AI Customer Support Agent. How can I help you today?</p>
+                </div>
+                <span class="bubble-timestamp">10:24 AM</span>
+
+                <!-- Quick Suggestion Action Pills -->
+                <div class="quick-suggest-pills" id="initialSuggestions">
+                  <button class="suggest-pill" onclick="askPredefinedQuery('What are your latest products and clothing styles?')">
+                    Product Information
+                  </button>
+                  <button class="suggest-pill" onclick="openOrderTrackModal()">
+                    Track My Order
+                  </button>
+                  <button class="suggest-pill" onclick="askPredefinedQuery('What is the return policy for clothing items?')">
+                    Return / Refund
+                  </button>
+                  <button class="suggest-pill" onclick="askPredefinedQuery('What are your general store policies?')">
+                    Store Policies
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. User Query Message (Matches screenshot) -->
+            <div class="chat-bubble-row user-row">
+              <div class="bubble-content-col user-col">
+                <div class="chat-bubble user-bubble">
+                  What is the return policy for clothing items?
+                </div>
+                <span class="bubble-timestamp user-time">10:24 AM</span>
+              </div>
+              <div class="avatar-box user-avatar">
+                <i class="fa-solid fa-user"></i>
+              </div>
+            </div>
+
+            <!-- 3. Bot Detailed Response (Matches screenshot) -->
+            <div class="chat-bubble-row bot-row">
+              <div class="avatar-box bot-avatar">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div class="bubble-content-col">
+                <div class="chat-bubble bot-bubble">
+                  <p>Our return policy for clothing items:</p>
+                  <ul class="support-bullets">
+                    <li>Returns are accepted within 30 days of delivery</li>
+                    <li>Items must be unused, unwashed and with original tags</li>
+                    <li>Refund will be processed within 5-7 business days</li>
+                    <li>You can initiate a return from your account under 'My Orders'</li>
+                  </ul>
+                  <p class="followup-question">Would you like me to guide you with the return process?</p>
+                </div>
+                <span class="bubble-timestamp">10:25 AM</span>
+
+                <!-- Action Confirmation Buttons -->
+                <div class="guided-action-buttons" id="actionButtonsRow">
+                  <button class="action-btn-yes" onclick="handleGuidedAction('Yes, guide me')">
+                    <i class="fa-solid fa-check"></i> Yes, guide me
+                  </button>
+                  <button class="action-btn-no" onclick="handleGuidedAction('No, thanks')">
+                    <i class="fa-solid fa-ban"></i> No, thanks
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Attachment indicator preview -->
+          <div id="attachmentPreviewBar" class="attachment-bar" style="display: none;">
+            <i class="fa-solid fa-paperclip"></i>
+            <span id="attachedFileName">screenshot.png</span>
+            <button class="remove-attach" onclick="clearAttachment()">&times;</button>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <div class="chat-input-bar">
+            <button class="attach-btn" title="Attach image or receipt" onclick="openAttachModal()">
+              <i class="fa-solid fa-paperclip"></i>
+            </button>
+            <input type="text" id="chatInput" placeholder="Type your message here..." onkeypress="handleInputKeypress(event)">
+            <button class="send-btn" id="sendBtn" onclick="sendUserMessage()">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN 3 & 4: ADMIN APPLICATION                              -->
+  <!-- ============================================================ -->
+  <div id="view-admin-dashboard" class="screen-view">
+    <div class="admin-layout">
+      <!-- Dark Navy Sidebar -->
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <div class="admin-icon-box">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </div>
+          <span class="admin-title">AI Support Admin</span>
+        </div>
+
+        <nav class="admin-nav">
+          <a href="#" class="admin-nav-item active" id="adminNavDashboard" onclick="switchAdminSubView('dashboard'); return false;">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="admin-nav-item" id="adminNavChatLogs" onclick="switchAdminSubView('chatlogs'); return false;">
+            <i class="fa-regular fa-comment-dots"></i>
+            <span>Chat Logs</span>
+          </a>
+          <a href="#" class="admin-nav-item" id="adminNavKb" onclick="switchAdminSubView('kb'); return false;">
+            <i class="fa-solid fa-book"></i>
+            <span>Knowledge Base</span>
+          </a>
+          <a href="#" class="admin-nav-item" id="adminNavUsers" onclick="switchAdminSubView('users'); return false;">
+            <i class="fa-solid fa-users"></i>
+            <span>Users</span>
+          </a>
+          <a href="#" class="admin-nav-item" id="adminNavFeedback" onclick="switchAdminSubView('feedback'); return false;">
+            <i class="fa-regular fa-star"></i>
+            <span>Feedback</span>
+          </a>
+          <a href="#" class="admin-nav-item" id="adminNavReports" onclick="switchAdminSubView('reports'); return false;">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Reports</span>
+          </a>
+          <a href="#" class="admin-nav-item" id="adminNavSettings" onclick="switchAdminSubView('settings'); return false;">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Admin Main Area -->
+      <div class="admin-main-wrap">
+        <!-- Top Admin Header -->
+        <header class="admin-topbar">
+          <div class="topbar-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Global admin search..." oninput="handleGlobalSearch(this.value)">
+          </div>
+
+          <div class="admin-topbar-right">
+            <!-- Active Model Badge -->
+            <div class="admin-model-badge" onclick="switchAdminSubView('settings')">
+              <i class="fa-solid fa-robot"></i>
+              <span id="adminActiveModel">Model: FAISS RAG</span>
+            </div>
+
+            <div class="admin-profile-menu" onclick="toggleUserDropdown('adminUserDropdown')">
+              <div class="admin-avatar">
+                <i class="fa-solid fa-user-shield"></i>
+              </div>
+              <span class="admin-name">Admin</span>
+              <i class="fa-solid fa-chevron-down user-chevron"></i>
+
+              <div id="adminUserDropdown" class="user-dropdown-menu">
+                <div class="dropdown-header">
+                  <strong>Admin Console</strong>
+                  <span>admin@store.com</span>
+                </div>
+                <a href="#" onclick="switchView('chat'); return false;">
+                  <i class="fa-solid fa-comments"></i> Switch to Customer Chat
+                </a>
+                <a href="#" onclick="switchAdminSubView('settings'); return false;">
+                  <i class="fa-solid fa-gear"></i> AI Model Configuration
+                </a>
+                <a href="#" onclick="switchView('login'); return false;">
+                  <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                </a>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- SUB-VIEW 1: DASHBOARD CONTENT (Matches Screen 3) -->
+        <main class="admin-content admin-subview" id="adminSubDashboard">
+          <div class="page-header">
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Overview of your AI Customer Support System</p>
+          </div>
+
+          <!-- 4 Stat Metric Cards -->
+          <div class="metrics-grid">
+            <!-- 1. Total Queries -->
+            <div class="stat-card card-blue" onclick="switchAdminSubView('chatlogs')">
+              <div class="stat-top">
+                <div class="stat-icon-wrapper icon-blue">
+                  <i class="fa-regular fa-comment-dots"></i>
+                </div>
+                <div class="stat-growth growth-up">
+                  <i class="fa-solid fa-arrow-up"></i> 12%
+                </div>
+              </div>
+              <div class="stat-value" id="statQueries">248</div>
+              <div class="stat-label">Total Queries</div>
+            </div>
+
+            <!-- 2. Active Users -->
+            <div class="stat-card card-green" onclick="switchAdminSubView('users')">
+              <div class="stat-top">
+                <div class="stat-icon-wrapper icon-green">
+                  <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="stat-growth growth-up">
+                  <i class="fa-solid fa-arrow-up"></i> 8%
+                </div>
+              </div>
+              <div class="stat-value" id="statUsers">126</div>
+              <div class="stat-label">Active Users</div>
+            </div>
+
+            <!-- 3. FAQs -->
+            <div class="stat-card card-orange" onclick="switchAdminSubView('kb')">
+              <div class="stat-top">
+                <div class="stat-icon-wrapper icon-orange">
+                  <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div class="stat-growth growth-up">
+                  <i class="fa-solid fa-arrow-up"></i> 5%
+                </div>
+              </div>
+              <div class="stat-value" id="statFaqs">54</div>
+              <div class="stat-label">FAQs</div>
+            </div>
+
+            <!-- 4. Avg. Rating -->
+            <div class="stat-card card-purple" onclick="switchAdminSubView('feedback')">
+              <div class="stat-top">
+                <div class="stat-icon-wrapper icon-purple">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <div class="stat-growth growth-up">
+                  <i class="fa-solid fa-arrow-up"></i> 0.3
+                </div>
+              </div>
+              <div class="stat-value" id="statRating">4.6</div>
+              <div class="stat-label">Avg. Rating</div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-grid">
+            <!-- Left Chart: Queries Over Time -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3>Queries Over Time</h3>
+              </div>
+              <div class="chart-canvas-box">
+                <canvas id="queriesLineChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Right Chart: Top Query Categories -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3>Top Query Categories</h3>
+              </div>
+              <div class="donut-chart-container">
+                <div class="donut-canvas-box">
+                  <canvas id="categoriesDonutChart"></canvas>
+                </div>
+                <div class="chart-legend-list">
+                  <div class="legend-item">
+                    <span class="legend-color dot-blue"></span>
+                    <span class="legend-name">Product Info</span>
+                    <span class="legend-pct">35%</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-color dot-green"></span>
+                    <span class="legend-name">Order Tracking</span>
+                    <span class="legend-pct">25%</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-color dot-orange"></span>
+                    <span class="legend-name">Returns &amp; Refunds</span>
+                    <span class="legend-pct">20%</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-color dot-purple"></span>
+                    <span class="legend-name">Payments</span>
+                    <span class="legend-pct">10%</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-color dot-cyan"></span>
+                    <span class="legend-name">Others</span>
+                    <span class="legend-pct">10%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <!-- SUB-VIEW 2: KNOWLEDGE BASE (Matches Screen 4) -->
+        <main class="admin-content admin-subview" id="adminSubKb" style="display: none;">
+          <div class="kb-header-row">
+            <div>
+              <h1 class="page-title">Knowledge Base</h1>
+              <p class="page-subtitle">Manage product information, FAQs and support documents</p>
+            </div>
+            <button class="btn-primary-blue add-doc-btn" onclick="openAddDocModal()">
+              <i class="fa-solid fa-plus"></i> Add Document
+            </button>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="kb-controls-bar">
+            <div class="search-input-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="kbSearchInput" placeholder="Search documents..." oninput="handleKbFilter()">
+            </div>
+
+            <div class="filter-dropdowns">
+              <div class="custom-select-wrap">
+                <select id="kbCategoryFilter" onchange="handleKbFilter()">
+                  <option value="All Categories">All Categories</option>
+                  <option value="Policies">Policies</option>
+                  <option value="Shipping">Shipping</option>
+                  <option value="Product Info">Product Info</option>
+                  <option value="Payments">Payments</option>
+                  <option value="Orders">Orders</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-chevron"></i>
+              </div>
+
+              <div class="custom-select-wrap">
+                <select id="kbStatusFilter" onchange="handleKbFilter()">
+                  <option value="All Status">Active</option>
+                  <option value="Active" selected>Active</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Archived">Archived</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-chevron"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Document Table -->
+          <div class="kb-table-container">
+            <table class="kb-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">#</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Last Updated</th>
+                  <th>Status</th>
+                  <th style="text-align: center; width: 100px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="kbTableBody">
+                <!-- Dynamically populated rows via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div class="kb-table-footer">
+            <div class="entries-counter" id="entriesCounter">
+              Showing 1 to 5 of 25 entries
+            </div>
+            <div class="pagination-controls" id="paginationControls">
+              <!-- Dynamically generated pagination -->
+            </div>
+          </div>
+        </main>
+
+        <!-- SUB-VIEW 3: CHAT LOGS -->
+        <main class="admin-content admin-subview" id="adminSubChatLogs" style="display: none;">
+          <div class="page-header">
+            <h1 class="page-title">Live Chat Logs &amp; Transcripts</h1>
+            <p class="page-subtitle">Real-time audit of customer queries, AI engines and similarity confidence</p>
+          </div>
+          <div class="kb-table-container">
+            <table class="kb-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Customer</th>
+                  <th>Inquiry</th>
+                  <th>AI Engine</th>
+                  <th>Timestamp</th>
+                  <th>Score</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="chatLogsTableBody">
+                <!-- Chat logs rows -->
+              </tbody>
+            </table>
+          </div>
+        </main>
+
+        <!-- SUB-VIEW 4: ACTIVE USERS -->
+        <main class="admin-content admin-subview" id="adminSubUsers" style="display: none;">
+          <div class="page-header">
+            <h1 class="page-title">Users Directory</h1>
+            <p class="page-subtitle">Customers and support agents currently active in the support system</p>
+          </div>
+          <div class="kb-table-container">
+            <table class="kb-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>User Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Total Chats</th>
+                  <th>Orders</th>
+                  <th>Last Active</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <!-- Users rows -->
+              </tbody>
+            </table>
+          </div>
+        </main>
+
+        <!-- SUB-VIEW 5: FEEDBACK & RATINGS -->
+        <main class="admin-content admin-subview" id="adminSubFeedback" style="display: none;">
+          <div class="page-header">
+            <h1 class="page-title">Customer Feedback &amp; CSAT</h1>
+            <p class="page-subtitle">Review customer ratings and AI response satisfaction</p>
+          </div>
+          <div class="feedback-cards-grid" id="feedbackGrid">
+            <!-- Feedback items populated dynamically -->
+          </div>
+        </main>
+
+        <!-- SUB-VIEW 6: REPORTS & ANALYTICS -->
+        <main class="admin-content admin-subview" id="adminSubReports" style="display: none;">
+          <div class="page-header">
+            <h1 class="page-title">Performance Reports</h1>
+            <p class="page-subtitle">Resolution rate, AI latency and operational metrics</p>
+          </div>
+          <div class="metrics-grid">
+            <div class="stat-card card-blue">
+              <div class="stat-value">94.2%</div>
+              <div class="stat-label">First Contact Resolution Rate</div>
+            </div>
+            <div class="stat-card card-green">
+              <div class="stat-value">0.18s</div>
+              <div class="stat-label">Avg. FAISS RAG Response Time</div>
+            </div>
+            <div class="stat-card card-orange">
+              <div class="stat-value">0.8%</div>
+              <div class="stat-label">Human Escalation Rate</div>
+            </div>
+            <div class="stat-card card-purple">
+              <div class="stat-value">99.9%</div>
+              <div class="stat-label">Service Uptime (Offline Ready)</div>
+            </div>
+          </div>
+        </main>
+
+        <!-- SUB-VIEW 7: AI MODEL & SYSTEM SETTINGS -->
+        <main class="admin-content admin-subview" id="adminSubSettings" style="display: none;">
+          <div class="page-header">
+            <h1 class="page-title">AI Engine &amp; Model Configuration</h1>
+            <p class="page-subtitle">Select and configure the AI retrieval and inference models</p>
+          </div>
+
+          <div class="settings-card">
+            <form onsubmit="handleSettingsSave(event)">
+              <div class="form-group">
+                <label>Active AI Model Engine</label>
+                <div class="model-radio-group">
+                  <label class="model-radio-label">
+                    <input type="radio" name="aiModel" value="faiss_local" id="modelRadioFaiss" checked>
+                    <div class="model-radio-box">
+                      <strong><i class="fa-solid fa-microchip"></i> FAISS Vector Search + Local RAG (Default)</strong>
+                      <p>Sub-millisecond semantic retrieval, runs 100% offline, zero latency, guaranteed factual accuracy.</p>
+                    </div>
+                  </label>
+
+                  <label class="model-radio-label">
+                    <input type="radio" name="aiModel" value="gemini_flash" id="modelRadioGemini">
+                    <div class="model-radio-box">
+                      <strong><i class="fa-solid fa-wand-magic-sparkles"></i> Google Gemini 2.5 Flash LLM</strong>
+                      <p>Advanced generative conversational dialogue augmented with store knowledge chunks.</p>
+                    </div>
+                  </label>
+
+                  <label class="model-radio-label">
+                    <input type="radio" name="aiModel" value="hybrid" id="modelRadioHybrid">
+                    <div class="model-radio-box">
+                      <strong><i class="fa-solid fa-bolt"></i> Hybrid RAG Engine</strong>
+                      <p>FAISS similarity scoring with Gemini natural language polishing.</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 20px;">
+                <label>Gemini API Key (Optional for LLM mode)</label>
+                <div class="input-with-action">
+                  <input type="password" id="settingsApiKey" placeholder="Enter Gemini API Key (e.g. AIzaSy...)" value="">
+                  <button type="button" class="btn-secondary" onclick="testApiKey()">Test Key</button>
+                </div>
+                <small class="form-hint">Offline mode works 100% out of the box without any key!</small>
+              </div>
+
+              <div class="form-row-2" style="margin-top: 20px;">
+                <div class="form-group">
+                  <label>Vector Search Confidence Threshold</label>
+                  <input type="range" id="settingsThreshold" min="0.05" max="0.5" step="0.05" value="0.15" oninput="document.getElementById('thresholdVal').textContent = this.value">
+                  <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Current: <span id="thresholdVal">0.15</span></div>
+                </div>
+
+                <div class="form-group">
+                  <label>Max Context Knowledge Chunks (Top-K)</label>
+                  <select id="settingsChunks">
+                    <option value="2">2 Chunks (Concise)</option>
+                    <option value="3" selected>3 Chunks (Balanced)</option>
+                    <option value="5">5 Chunks (Comprehensive)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 20px;">
+                <label>AI System Instructions</label>
+                <textarea id="settingsPrompt" rows="3">You are a courteous, helpful AI Customer Support Assistant for an online retail apparel store. Provide clear, accurate answers based on the knowledge base.</textarea>
+              </div>
+
+              <div style="margin-top: 24px;">
+                <button type="submit" class="btn-primary-blue">
+                  <i class="fa-solid fa-floppy-disk"></i> Save System Configuration
+                </button>
+              </div>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- MODALS (Full Working Implementations for all 6 Dialogs)      -->
+  <!-- ============================================================ -->
+
+  <!-- 1. Track Order Modal -->
+  <div class="app-modal-overlay" id="orderModal">
+    <div class="app-modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-box-archive text-blue"></i> Live Order Tracking</h3>
+        <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="order-search-box">
+          <label>Enter or Select Order ID:</label>
+          <div class="order-input-wrap">
+            <input type="text" id="orderIdInput" value="ORD-78921" placeholder="e.g. ORD-78921">
+            <button class="btn-primary-blue" onclick="fetchLiveOrder()">Track</button>
+          </div>
+          <div class="quick-order-pills">
+            <button class="q-order-btn" onclick="quickSelectOrder('ORD-78921')">ORD-78921 (Shirt)</button>
+            <button class="q-order-btn" onclick="quickSelectOrder('ORD-54210')">ORD-54210 (Jacket)</button>
+            <button class="q-order-btn" onclick="quickSelectOrder('ORD-33190')">ORD-33190 (Chinos)</button>
+          </div>
+        </div>
+
+        <div id="orderStatusResult" class="order-result-card">
+          <div class="order-info-line">
+            <strong id="orderProductTitle">Premium Cotton Classic Shirt (Navy Blue - Size L)</strong>
+            <span class="order-amount" id="orderAmountVal">₹1,499</span>
+          </div>
+          <div class="order-badge-row">
+            <span class="status-badge-blue" id="orderBadgeStatus">Out for Delivery</span>
+            <span class="est-delivery" id="orderEstDelivery"><i class="fa-regular fa-clock"></i> Arriving Today by 6 PM</span>
+          </div>
+          <div class="courier-note">
+            <span id="orderCourierInfo"><i class="fa-solid fa-truck"></i> Express Logistics (EXP-88912) | Driver: Suresh</span>
+          </div>
+
+          <div class="order-timeline" id="orderTimelineBox">
+            <!-- Timeline steps generated dynamically -->
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="askPredefinedQuery('Track my package delivery status')">Ask AI in Chat</button>
+        <button type="button" class="btn-primary-blue" onclick="closeOrderModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Returns & Refunds Wizard Modal -->
+  <div class="app-modal-overlay" id="returnsModal">
+    <div class="app-modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-arrow-rotate-left text-blue"></i> Initiate Return / Refund</h3>
+        <button class="modal-close" onclick="closeReturnsModal()">&times;</button>
+      </div>
+      <form id="returnsForm" onsubmit="handleReturnSubmit(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Select Eligible Order</label>
+            <select id="returnOrderSelect" required>
+              <option value="ORD-78921">ORD-78921 - Premium Cotton Classic Shirt (₹1,499)</option>
+              <option value="ORD-33190">ORD-33190 - Slim Fit Chino Trousers (₹1,299)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Reason for Return / Exchange</label>
+            <select id="returnReason" required>
+              <option value="Size too small / large">Size too small / large</option>
+              <option value="Defective or damaged fabric">Defective or damaged fabric</option>
+              <option value="Color differs from images">Color differs from images</option>
+              <option value="Changed mind / Don't need anymore">Changed mind / Don't need anymore</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Refund Mode</label>
+            <div class="refund-mode-group">
+              <label><input type="radio" name="refundMode" value="Original Payment Method" checked> Original Mode (UPI / Card - 5 to 7 days)</label>
+              <label><input type="radio" name="refundMode" value="Instant Store Credit"> Instant Store Credit (+ ₹50 Bonus Wallet Cash)</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Pickup Address</label>
+            <input type="text" id="returnAddress" value="42, Anna Salai, Chennai, Tamil Nadu 600002" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="closeReturnsModal()">Cancel</button>
+          <button type="submit" class="btn-primary-blue">Schedule Free Return Pickup</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Contact Support & Callback Modal -->
+  <div class="app-modal-overlay" id="contactModal">
+    <div class="app-modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-headset text-blue"></i> Contact Customer Support</h3>
+        <button class="modal-close" onclick="closeContactModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="contact-channels-grid">
+          <div class="contact-box">
+            <div class="c-icon"><i class="fa-solid fa-phone-volume"></i></div>
+            <strong>Toll-Free Helpline</strong>
+            <p>1800-123-4567</p>
+            <small>Mon - Sat (9 AM - 8 PM)</small>
+          </div>
+          <div class="contact-box">
+            <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+            <strong>Email Support</strong>
+            <p>support@storeai.com</p>
+            <small>Guaranteed response in 2 hrs</small>
+          </div>
+        </div>
+
+        <div class="callback-request-box">
+          <h4><i class="fa-solid fa-phone-arrow-up-right"></i> Request Instant Callback</h4>
+          <p>Our senior customer specialist will call your mobile within 15 minutes.</p>
+          <form onsubmit="handleCallbackSubmit(event)" class="callback-form">
+            <input type="tel" id="callbackPhone" placeholder="Enter 10-digit mobile number" value="+91 98765 43210" required>
+            <button type="submit" class="btn-primary-blue">Call Me Now</button>
+          </form>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeContactModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Frequently Asked Questions (FAQ) Modal -->
+  <div class="app-modal-overlay" id="faqModal">
+    <div class="app-modal-card" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3><i class="fa-regular fa-circle-question text-blue"></i> Frequently Asked Questions</h3>
+        <button class="modal-close" onclick="closeFaqModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="faq-search-box">
+          <input type="text" id="faqSearchInput" placeholder="Filter questions..." oninput="filterFaqList(this.value)">
+        </div>
+        <div class="faq-accordion-list" id="faqAccordionList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary-blue" onclick="closeFaqModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Chat History Modal -->
+  <div class="app-modal-overlay" id="historyModal">
+    <div class="app-modal-card" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3><i class="fa-regular fa-comment-dots text-blue"></i> Your Chat History</h3>
+        <button class="modal-close" onclick="closeHistoryModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="history-list" id="historyListContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="resetChatConversation(); closeHistoryModal();">Start Fresh Chat</button>
+        <button type="button" class="btn-primary-blue" onclick="closeHistoryModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Attach File Modal -->
+  <div class="app-modal-overlay" id="attachModal">
+    <div class="app-modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-paperclip text-blue"></i> Attach Document / Photo</h3>
+        <button class="modal-close" onclick="closeAttachModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="upload-dropzone" onclick="document.getElementById('hiddenFileInput').click()">
+          <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
+          <strong>Click to upload receipt, invoice or product photo</strong>
+          <p>Supports PNG, JPG, PDF up to 10MB</p>
+          <input type="file" id="hiddenFileInput" style="display: none;" onchange="handleFileSelected(event)">
+        </div>
+        <div class="preset-uploads">
+          <span>Or attach sample:</span>
+          <button class="btn-pill-small" onclick="attachSampleFile('Order_ORD-78921_Receipt.pdf')">Invoice Receipt</button>
+          <button class="btn-pill-small" onclick="attachSampleFile('Damaged_Item_Photo.jpg')">Defect Photo</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeAttachModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Add/Edit Knowledge Base Document Modal -->
+  <div class="app-modal-overlay" id="docModal">
+    <div class="app-modal-card">
+      <div class="modal-header">
+        <h3 id="docModalTitle">Add New Document</h3>
+        <button class="modal-close" onclick="closeDocModal()">&times;</button>
+      </div>
+      <form id="docForm" onsubmit="handleDocSubmit(event)">
+        <input type="hidden" id="editDocId" value="">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Document Title</label>
+            <input type="text" id="docTitle" placeholder="e.g. Return and Refund Policy" required>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Category</label>
+              <select id="docCategory">
+                <option value="Policies">Policies</option>
+                <option value="Shipping">Shipping</option>
+                <option value="Product Info">Product Info</option>
+                <option value="Payments">Payments</option>
+                <option value="Orders">Orders</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="docStatus">
+                <option value="Active">Active</option>
+                <option value="Draft">Draft</option>
+                <option value="Archived">Archived</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Customer Question / Query Trigger</label>
+            <input type="text" id="docQuestion" placeholder="e.g. What is the return policy for clothing items?" required>
+          </div>
+          <div class="form-group">
+            <label>AI Answer &amp; Knowledge Base Details</label>
+            <textarea id="docAnswer" rows="4" placeholder="Enter full answer, return rules, bullet points..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="closeDocModal()">Cancel</button>
+          <button type="submit" class="btn-primary-blue" id="docSubmitBtn">Save Document</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. Sign Up Modal -->
+  <div class="app-modal-overlay" id="signUpModal">
+    <div class="app-modal-card">
+      <div class="modal-header">
+        <h3>Create Customer Account</h3>
+        <button class="modal-close" onclick="closeSignUpModal()">&times;</button>
+      </div>
+      <form onsubmit="handleSignUpSubmit(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="signupName" placeholder="Gowtham V" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="signupEmail" placeholder="gowtham@store.com" required>
+          </div>
+          <div class="form-group">
+            <label>Create Password</label>
+            <input type="password" id="signupPass" placeholder="Enter password" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="closeSignUpModal()">Cancel</button>
+          <button type="submit" class="btn-primary-blue">Register &amp; Enter Chat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="appToast" class="app-toast"></div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
